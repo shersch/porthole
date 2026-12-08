@@ -1,0 +1,59 @@
+{
+  "manifestVersion": 2,
+  "id": "porthole",
+  "name": "Porthole",
+  "version": "0.1.0",
+  "description": "Sidebar session insights: context use, project and branch, Git changes, token usage, and skills and MCP server counts for the focused workspace.",
+  "author": {
+    "name": "Steven Hersch"
+  },
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "session",
+        "title": "Session Insights",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "settings": [
+      {
+        "key": "contextWindowTokens",
+        "title": "Context window (tokens)",
+        "description": "0 (default) derives the window from the agent's model config or model catalog, the same declarations Orca's chat reads. Set a positive number to override.",
+        "type": "integer",
+        "default": 0,
+        "minimum": 0,
+        "maximum": 10000000
+      },
+      {
+        "key": "scanContextSources",
+        "title": "Scan skills and MCP servers",
+        "description": "Count the skills and MCP servers configured on this machine, from the usual Claude, Codex and OpenCode locations.",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "history:read"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
